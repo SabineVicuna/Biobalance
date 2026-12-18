@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOBALANCE | Equilibrando tu metabolismo paso a paso</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- ================= head ================= -->
+<header>
+  <svg width="70" height="70" viewBox="0 0 100 100" aria-label="Logo BioBalance" style="margin-bottom:6px;">
+    <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2f7d6d" stroke-width="4"/>
+    <path d="M50 20 C72 28, 78 52, 50 78 C22 52, 28 28, 50 20 Z" fill="#ACE2B8" stroke="#2f7d6d" stroke-width="3"/>
+    <path d="M50 26 L50 74" stroke="#2f7d6d" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 53 L41 53 L46 42 L53 62 L59 48 L63 53 L71 53" fill="none" stroke="#1d3b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>BIOBALANCE</h1>
+  <p class="slogan">"Equilibrando tu metabolismo paso a paso"</p>
+  <nav>
+    <a href="#perfil">Perfil del paciente</a>
+    <a href="#nutricion">Orientación nutricional</a>
+    <a href="#menus">Menús y porciones</a>
+    <a href="#estilo">Estilo de vida</a>
+    <a href="#mitos">Mitos y realidades</a>
+  </nav>
+</header>
+
+<!-- ================= body ================= -->
+<main>
+
+  <!-- ========== 1. PERFIL DEL PACIENTE ========== -->
+  <section id="perfil">
+    <h2>1. Perfil del paciente y evaluación inicial</h2>
+
+    <h3>Calculadora de IMC y gasto energético</h3>
+    <div class="grid">
+      <div><label for="peso">Peso (kg)</label><input type="number" id="peso" placeholder="Ej: 70"></div>
+      <div><label for="talla">Talla (cm)</label><input type="number" id="talla" placeholder="Ej: 165"></div>
+      <div><label for="edad">Edad (años)</label><input type="number" id="edad" placeholder="Ej: 45"></div>
+      <div>
+        <label for="genero">Género</label>
+        <select id="genero">
+          <option value="f">Femenino</option>
+          <option value="m">Masculino</option>
+        </select>
+      </div>
+      <div>
+        <label for="actividad">Nivel de actividad física</label>
+        <select id="actividad">
+          <option value="1.2">Sedentario</option>
+          <option value="1.375">Ligera (1-3 días/semana)</option>
+          <option value="1.55">Moderada (3-5 días/semana)</option>
+          <option value="1.725">Intensa (6-7 días/semana)</option>
+        </select>
+      </div>
+    </div>
+    <button onclick="calcularIMC()">Calcular</button>
+    <div class="resultado" id="resIMC"></div>
+
+    <h3>Registro de valores clínicos clave</h3>
+    <div class="grid">
+      <div><label for="glucosa">Glucosa en ayunas (mg/dL)</label><input type="number" id="glucosa"></div>
+      <div><label for="hba1c">Hemoglobina glucosilada (%)</label><input type="number" step="0.1" id="hba1c"></div>
+      <div><label for="sistolica">Presión sistólica (mmHg)</label><input type="number" id="sistolica"></div>
+      <div><label for="diastolica">Presión diastólica (mmHg)</label><input type="number" id="diastolica"></div>
+      <div><label for="colTotal">Colesterol total (mg/dL)</label><input type="number" id="colTotal"></div>
+      <div><label for="hdl">HDL (mg/dL)</label><input type="number" id="hdl"></div>
+      <div><label for="ldl">LDL (mg/dL)</label><input type="number" id="ldl"></div>
+      <div><label for="trigliceridos">Triglicéridos (mg/dL)</label><input type="number" id="trigliceridos"></div>
+    </div>
+    <button onclick="evaluarLabs()">Registrar y evaluar</button>
+    <div class="resultado" id="resLabs"></div>
+
+    <p class="aviso">Esta herramienta es educativa y no reemplaza el diagnóstico ni las indicaciones de tu médico o nutricionista.</p>
+  </section>
+
+  <!-- ========== 2. ORIENTACIÓN NUTRICIONAL ========== -->
+  <section id="nutricion">
+    <h2>2. Orientación Nutricional </h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>DIABETES: Control de hidratos de carbono</h3>
+        <ul>
+          <li>Prefiere carbohidratos complejos de bajo índice glucémico como la avena, quinua, legumbres, arroz integral.</li>
+          <li>Controla el tamaño de las porciones en cada comida.</li>
+          <li>Evita azúcar, jugos azucarados y harinas refinadas.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3>HIPERTENSIÓN: Restricción de sodio y procesados</h3>
+        <ul>
+          <li>Disminuye la sal al cocinar y no la agregues en la mesa.</li>
+          <li>Evita embutidos, enlatados y snacks salados.</li>
+          <li>Potencia el sabor con hierbas aromáticas como el cilantro, orégano, albahaca, ajo, comino.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3>DISLIPIDEMIA: Control de lípidos y grasas saludables</h3>
+        <ul>
+          <li>Limita grasas saturadas y trans como las frituras, margarinas, carnes grasas.</li>
+          <li>Fomenta omega-3, pescado, aguacate, aceite de oliva, nueces.</li>
+          <li>Aumenta la fibra con verduras, frutas y legumbres.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>SEMÁFORO DE ALIMENTOS (¡presiona un alimento!)</h3>
+    <div class="semaforo-grupo">
+      <strong>Permitidos</strong><br>
+      <span id="listaVerde"></span>
+    </div>
+    <div class="semaforo-grupo">
+      <strong>Moderados</strong><br>
+      <span id="listaAmarillo"></span>
+    </div>
+    <div class="semaforo-grupo">
+      <strong>Prohibidos o a evitar</strong><br>
+      <span id="listaRojo"></span>
+    </div>
+    <div id="detalleAlimento">Selecciona un alimento para ver por qué te beneficia o te afecta.</div>
+  </section>
+
+  <!-- ========== 3. MENÚS Y PORCIONES ========== -->
+  <section id="menus">
+    <h2>3. Generador de menús y calculadora de porciones</h2>
+
+    <h3>Ejemplos de menú diario</h3>
+    <label for="selMenu">Elige un menú</label>
+    <select id="selMenu" onchange="mostrarMenu()">
+      <option value="0">Menú 1</option>
+      <option value="1">Menú 2</option>
+      <option value="2">Menú 3</option>
+    </select>
+    <div id="menuDia" style="margin-top:12px;"></div>
+
+    <h3>Calculadora de porciones (intercambios)</h3>
+    <div class="grid">
+      <div>
+        <label for="tipoInter">Grupo de alimentos</label>
+        <select id="tipoInter">
+          <option value="carbo">Carbohidratos (1 porción = 15 g)</option>
+          <option value="prote">Proteína magra (1 porción = 30 g de carne o pescado)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cantInter">Número de porciones</label>
+        <input type="number" id="cantInter" min="1" value="2">
+      </div>
+    </div>
+    <button onclick="calcularPorciones()">Calcular equivalencias</button>
+    <div class="resultado" id="resPorciones"></div>
+  </section>
+
+  <!-- ========== 4. ESTILO DE VIDA ========== -->
+  <section id="estilo">
+    <h2>4. Estilo de vida y hábitos saludables</h2>
+
+    <h3>Importancia de la actividad física</h3>
+    <div style="text-align:center; margin:10px 0;">
+      <svg width="140" height="90" viewBox="0 0 160 110" aria-label="Ilustración actividad física">
+        <circle cx="80" cy="55" r="46" fill="#ACE2D3" opacity="0.5"/>
+        <path d="M35 65 C55 25, 95 25, 125 65" fill="none" stroke="#2f7d6d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M30 70 L55 70 L66 46 L82 82 L95 58 L104 70 L130 70" fill="none" stroke="#1d3b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="118" cy="30" r="10" fill="#ACE2B8" stroke="#2f7d6d" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <p>El ejercicio aeróbico moderado como caminar rápido, bicicleta o natación, ayuda a controlar la presión arterial, mejora la sensibilidad a la insulina y favorece el perfil lipídico.</p>
+    <ul style="margin-left:20px;">
+      <li>Meta general: 150 minutos por semana, por ejemplo 30 minutos, por 5 días.</li>
+      <li>Empieza de forma gradual y consulta siempre a tu médico antes de iniciar.</li>
+      <li>Evita pasar largos períodos sentado, levántate y camina cada hora.</li>
+    </ul>
+
+    <h3>Hidratación</h3>
+    <p>Prefiere agua pura, evita las bebidas azucaradas, los refrescos y las bebidas energéticas o estimulantes.</p>
+    <div class="vasos" id="vasos"></div>
+    <p id="textoVasos"></p>
+    <button onclick="cambiarVasos(1)">+ Agregar vaso</button>
+    <button onclick="cambiarVasos(-1)">- Quitar vaso</button>
+  </section>
+
+  <!-- ========== 5. MITOS Y REALIDADES ========== -->
+  <section id="mitos">
+    <h2>5. Mitos y realidades</h2>
+
+    <details>
+      <summary>"Si tengo diabetes, ya no puedo comer ninguna fruta jamás"</summary>
+      <p><strong>Falso.</strong> Las frutas aportan fibra, vitaminas y antioxidantes. Se deben elegir frutas de bajo índice glucémico como frutos rojos, manzana verde, pera, kiwi, y controlar el tamaño de las porciones.</p>
+    </details>
+
+    <details>
+      <summary>"Los alimentos sin azúcar añadido o diet son libres de calorías y seguros para la diabetes"</summary>
+      <p><strong>Falso.</strong> Muchos contienen harinas refinadas o grasas para mantener la textura, y su contenido calórico puede ser alto. Además, algunos endulzan con polioles que en exceso pueden causar malestar digestivo.</p>
+    </details>
+
+    <details>
+      <summary>"La diabetes se produce por comer demasiada azúcar en la infancia"</summary>
+      <p><strong>Falso.</strong> La diabetes tipo 1 es una condición autoinmune, y la diabetes tipo 2 está relacionada con la genética, la resistencia a la insulina y factores del estilo de vida como el sobrepeso y sedentarismo a lo largo de los años.</p>
+    </details>
+
+    <details>
+      <summary>"La avena, las legumbres, las semillas de chía y la manzana ayudan a reducir tanto la glucosa en sangre como el colesterol malo (LDL)"</summary>
+      <p><strong>Verdadero.</strong> La fibra soluble forma un gel en el tracto digestivo que ralentiza la absorción de los azúcares, evitando picos de glucosa y se une a los ácidos biliares, obligando al cuerpo a usar el colesterol en sangre para producir más ácidos, lo que disminuye el colesterol total.</p>
+    </details>
+
+    <details>
+      <summary>"Si me inyecto insulina o tomo pastillas, puedo comer la cantidad de carbohidratos que quiera"</summary>
+      <p><strong>Falso.</strong> La medicación ayuda a regular la glucosa, pero una ingesta excesiva de carbohidratos saturará el sistema, provocando picos glucémicos y aumento de peso.</p>
+    </details>
+
+    <details>
+      <summary>"La miel, el azúcar morena y la panela son saludables y no suben el azúcar en la sangre"</summary>
+      <p><strong>Falso.</strong> Tienen un impacto glucémico muy similar al azúcar blanco refinado, por lo que deben evitarse o restringirse estrictamente.</p>
+    </details>
+
+    <details>
+      <summary>"Si no tengo sed ni síntomas, mi glucosa está bien controlada"</summary>
+      <p><strong>Falso.</strong> La hiperglucemia crónica suele ser "silenciosa" durante años mientras daña los vasos sanguíneos y los riñones. Solo se confirma con exámenes de laboratorio.</p>
+    </details>
+
+    <details>
+      <summary>"El ejercicio de fuerza (levantar pesas o usar bandas de resistencia) mejora la sensibilidad a la insulina y ayuda a controlar la diabetes"</summary>
+      <p><strong>Verdadero.</strong> Al contraer los músculos durante el ejercicio de resistencia, el cuerpo absorbe glucosa directamente de la sangre sin depender tanto de la insulina, mejorando el control glucémico a largo plazo.</p>
+    </details>
+
+    <details>
+      <summary>"Los productos integrales no elevan el azúcar en sangre"</summary>
+      <p><strong>Falso.</strong> Sí elevan la glucosa, pero al contener más fibra, lo hacen de manera más lenta y sostenida, evitando picos bruscos. La porción sigue importando.</p>
+    </details>
+
+    <details>
+      <summary>"Eliminar por completo los carbohidratos es la mejor cura para la diabetes"</summary>
+      <p><strong>Falso.</strong> El cerebro y los órganos necesitan carbohidratos complejos de calidad. Una dieta cetogénica extrema sin supervisión puede ser peligrosa, especialmente si hay daño renal asociado a la diabetes.</p>
+    </details>
+
+    <details>
+      <summary>"La canela cura la diabetes si se toma en infusión todos los días"</summary>
+      <p><strong>Falso.</strong> Estudios sugieren una leve mejora en la sensibilidad a la insulina, pero no reemplaza de ningún modo el tratamiento médico ni la terapia nutricional.</p>
+    </details>
+
+    <details>
+      <summary>"Sustituir la mantequilla, carnes grasas y el aceite de palma por el aceite de oliva, aguacate y frutos secos protege el sistema cardiovascular"</summary>
+      <p><strong>Verdadero.</strong> Las guías cardiológicas respaldan que este cambio reduce significativamente los niveles de colesterol LDL y los eventos coronarios en pacientes con dislipidemia e hipertensión.</p>
+    </details>
+
+    <details>
+      <summary>"Si la comida no sabe salada, no tiene sodio"</summary>
+      <p><strong>Falso.</strong> Muchos alimentos procesados, embutidos, panes comerciales, sopas de sobre y salsas contienen altas cantidades de sodio oculto como conservantes, sin que tengan un sabor salado.</p>
+    </details>
+
+     <details>
+      <summary>"La sal marina, sal rosada del Himalaya o sal marina gruesa son saludables y no suben la presión"</summary>
+      <p><strong>Falso.</strong> Químicamente siguen siendo cloruro de sodio en más del 98%. Afectan la presión arterial exactamente igual que la sal de mesa refinada.</p>
+    </details>
+
+     <details>
+      <summary>"Si me tomo la presión y sale normal un día, ya se me quitó la hipertensión"</summary>
+      <p><strong>Falso.</strong> La hipertensión es una enfermedad crónica. Que esté controlada hoy significa que el tratamiento y la dieta están funcionando, no que la enfermedad haya desaparecido.</p>
+    </details>
+
+    <details>
+      <summary>"Perder entre un 5% y un 10% del peso corporal si hay sobrepeso mejora drásticamente la presión arterial, la glucosa y los triglicéridos"</summary>
+      <p><strong>Verdadero.</strong> Esta pérdida de peso moderada reduce la inflamación sistémica, disminuye la resistencia vascular y alivia la carga metabólica sobre el hígado y el páncreas.</p>
+    </details>
+
+     <details>
+      <summary>"Sólo las personas mayores de edad sufren de hipertensión"</summary>
+      <p><strong>Falso.</strong> Aunque es más frecuente en adultos mayores, cada vez se diagnostica más en jóvenes y adultos debido al estrés crónico, la mala alimentación, el sedentarismo y el sobrepeso.</p>
+    </details>
+
+     <details>
+      <summary>"Tomar agua con limón o ajo en ayunas baja la presión arterial mágicamente"</summary>
+      <p><strong>Falso.</strong> No existe evidencia científica sólida de que remedios caseros aislen y bajen la presión de forma sostenida. El ajo puede tener beneficios cardiovasculares leves, pero jamás sustituye los medicamentos antihipertensivos.</p>
+    </details>
+
+     <details>
+      <summary>"Hacer ejercicio intenso es peligroso si tengo la presión alta"</summary>
+      <p><strong>Depende.</strong> El ejercicio aeróbico moderado como caminar, nadar o trotar suave, es uno de los pilares fundamentales para bajar la presión arterial a largo plazo. Solo se debe evitar el ejercicio si la presión está descontrolada en ese momento exacto, es decir, si se tiene una crisis hipertensiva.</p>
+    </details>
+
+    <details>
+      <summary>"El agua es la mejor opción de hidratación frente a los jugos de fruta naturales y las bebidas azucaradas"</summary>
+      <p><strong>Verdadero.</strong> Aunque un jugo sea "natural", al exprimir la fruta se elimina la fibra y queda concentrada la fructosa libre, lo que eleva rápidamente la glucosa y los triglicéridos. El agua pura hidrata sin alterar ningún parámetro metabólico.</p>
+    </details>
+
+     <details>
+      <summary>"El café y las bebidas energéticas están totalmente prohibidos para hipertensos"</summary>
+      <p><strong>Falso.</strong> Provocan un aumento leve y temporal de la presión arterial, pero el consumo moderado (1-2 tazas de café al día) en personas acostumbradas no genera hipertensión crónica, aunque se debe vigilar la sensibilidad individual.</p>
+    </details>
+
+     <details>
+      <summary>"Si sudo mucho haciendo ejercicio, elimino toda la sal extra que consumí"</summary>
+      <p><strong>Falso.</strong> El sudor elimina principalmente agua y una mínima cantidad de electrolitos, la carga de sodio ingerida debe filtrarse y excretarse principalmente a través de los riñones.</p>
+    </details>
+
+     <details>
+      <summary>"Los medicamentos para la presión arterial causan adicción y por eso es mejor dejarlos cuando uno se siente bien"</summary>
+      <p><strong>Falso.</strong> No generan dependencia física ni adicción. Son fármacos de mantenimiento para proteger el corazón y las arterias, suspenderlos por cuenta propia causa un peligroso rebote hipertensivo.</p>
+    </details>
+
+    <details>
+      <summary>"Reducir el consumo de sodio por debajo de los límites recomendados disminuye directamente la presión arterial sistólica"</summary>
+      <p><strong>Verdadero.</strong> Menos sodio en la sangre disminuye el volumen de líquido retenido en los vasos sanguíneos, lo que reduce la presión con la que la sangre fluye contra las paredes arteriales.</p>
+    </details>
+
+     <details>
+      <summary>"Sentir mareos o dolor de cabeza intenso son los únicos síntomas de que la presión está alta"</summary>
+      <p><strong>Falso.</strong> La hipertensión es conocida como la "asesina silenciosa" porque la gran mayoría de las veces no presenta ningún síntoma evidente hasta que ocurre un evento grave como un infarto o derrame.</p>
+    </details>
+
+     <details>
+      <summary>"Todo el colesterol es malo para la salud"</summary>
+      <p><strong>Falso.</strong> El cuerpo necesita colesterol para fabricar hormonas, vitamina D y membranas celulares. El problema es el exceso de colesterol LDL oxidado y los triglicéridos altos, mientras que el colesterol HDL o "bueno" cumple un rol protector.</p>
+    </details>
+
+     <details>
+      <summary>"Como tengo el colesterol alto, debo eliminar por completo el consumo de huevos"</summary>
+      <p><strong>Falso.</strong> La ciencia actual ha demostrado que el colesterol de la dieta influye muy poco en el colesterol en sangre en la mayoría de las personas. El huevo es un alimento altamente nutritivo, lo que eleva el colesterol malo son las grasas trans y azúcares refinados.</p>
+    </details>
+
+    <details>
+      <summary>"El consumo excesivo de alcohol eleva de manera importante los niveles de triglicéridos en la sangre"</summary>
+      <p><strong>Verdadero.</strong> El alcohol se procesa en el hígado, donde estimula la producción de triglicéridos y altera el metabolismo de las grasas, por lo que su consumo debe evitarse o restringirse estrictamente en la dislipidemia.</p>
+    </details>
+
+     <details>
+      <summary>"Los triglicéridos altos se deben únicamente a comer alimentos grasos"</summary>
+      <p><strong>Falso.</strong> El principal disparador de los triglicéridos altos es el exceso de azúcares simples, harinas refinadas, dulces y el consumo de alcohol, más que la grasa dietética.</p>
+    </details>
+
+     <details>
+      <summary>"Los alimentos que dicen cero colesterol en la etiqueta son automáticamente saludables para el corazón"</summary>
+      <p><strong>Falso.</strong> Es una estrategia de mercadeo. Muchos productos vegetales como galletas o snacks dicen "libre de colesterol" porque el colesterol solo existe en alimentos de origen animal, pero pueden estar repletos de grasas trans o azúcares que disparan los triglicéridos y dañan las arterias.</p>
+    </details>
+
+     <details>
+      <summary>"Si soy delgado y hago ejercicio, no puedo tener el colesterol o los triglicéridos altos"</summary>
+      <p><strong>Falso.</strong> La dislipidemia también tiene un fuerte componente genético como la hipercolesterolemia familiar, o puede ser causada por trastornos metabólicos y hepáticos, independientemente del peso corporal.</p>
+    </details>
+
+    <details>
+      <summary>"Caminar a paso ligero durante 30 minutos al día, cinco días a la semana, ayuda a controlar la hipertensión arterial"</summary>
+      <p><strong>Verdadero.</strong> El ejercicio aeróbico regular fortalece el corazón para que bombee sangre con menos esfuerzo, reduciendo la presión sobre las arterias de forma natural.</p>
+    </details>
+
+     <details>
+      <summary>"El aceite de coco virgen cura el colesterol malo"</summary>
+      <p><strong>Falso.</strong> El aceite de coco es rico en grasas saturadas (ácido láurico). Aunque puede elevar ligeramente el colesterol HDL, también tiende a elevar el colesterol LDL, por lo que su consumo debe ser moderado en pacientes con dislipidemia.</p>
+    </details>
+
+     <details>
+      <summary>"Tomar estatinas significa que ya no tengo que cuidar lo que como"</summary>
+      <p><strong>Falso.</strong> Los fármacos reducen el riesgo cardiovascular, pero la terapia nutricional y el ejercicio son indispensables para manejar el perfil lipídico global de forma integral.</p>
+    </details>
+
+     <details>
+      <summary>"Comer mariscos está prohibido si tengo el colesterol alto"</summary>
+      <p><strong>Falso.</strong> Aunque los mariscos contienen colesterol, son muy bajos en grasas saturadas. Consumirlos de forma moderada y preparados de forma saludable, ya sea asados o cocidos, no afecta negativamente el perfil lipídico de la mayoría.</p>
+    </details>
+
+    <details>
+      <summary>"Incluir verduras sin almidón como brócoli, espinacas, lechuga y pepino en el almuerzo y la cena ayuda a mantener la saciedad sin alterar la glucosa"</summary>
+      <p><strong>Verdadero.</strong> Al tener un índice glucémico extremadamente bajo y un alto contenido de agua y fibra, permiten al paciente con diabetes llenarse y controlar las porciones de carbohidratos sin descuidar su nutrición.</p>
+    </details>
+
+     <details>
+      <summary>"Los suplementos de omega-3 curan por sí solos cualquier problema de triglicéridos altos"</summary>
+      <p><strong>Falso.</strong> Ayudan a reducirlos de forma complementaria, pero si no se reducen los azúcares y carbohidratos simples de la dieta, los triglicéridos se mantendrán elevados.</p>
+    </details>
+
+     <details>
+      <summary>"El ejercicio cardiovascular no sirve para mejorar el perfil lipídico, solo sirve para bajar de peso"</summary>
+      <p><strong>Falso.</strong> La actividad física aeróbica constante es uno de los métodos más potentes para incrementar el colesterol protector (HDL) y ayudar a quemar los triglicéridos circulantes en sangre.</p>
+    </details>
+
+    <details>
+      <summary>"Dormir mal o menos de 6 a 7 horas diarias altera las hormonas que regulan el apetito y dificulta el control de la glucosa y la presión arterial"</summary>
+      <p><strong>Verdadero.</strong> La privación de sueño eleva el cortisol y la resistencia a la insulina, lo que descompensa los niveles de azúcar en sangre y eleva la presión arterial al día siguiente.</p>
+    </details>
+  </section>
+
+</main>
+
+<!-- ================= footer ================= -->
+<footer>
+  <p><strong>BIOBALANCE</strong> - Equilibrando tu metabolismo paso a paso</p>
+  <p>Proyecto académico desarrollado por: Morocho Lia y Vicuña Sabine</p>
+  <p>La información de este sitio web es educativa y no sustituye la consulta con un profesional de la salud.</p>
+</footer>
+
+<!-- ================= functions ================= -->
+<script>
+/* ---------- 1. IMC y gasto energético ---------- */
+function calcularIMC() {
+  var peso = parseFloat(document.getElementById("peso").value);
+  var talla = parseFloat(document.getElementById("talla").value);
+  var edad = parseFloat(document.getElementById("edad").value);
+  var genero = document.getElementById("genero").value;
+  var factor = parseFloat(document.getElementById("actividad").value);
+  var caja = document.getElementById("resIMC");
+
+  if (!peso || !talla || !edad) {
+    caja.style.display = "block";
+    caja.innerHTML = "Por favor completa peso, talla y edad.";
+    return;
+  }
+
+  var metros = talla / 100;
+  var imc = peso / (metros * metros);
+  var estado;
+  if (imc < 18.5) { estado = "Bajo peso"; }
+  else if (imc < 25) { estado = "Peso adecuado"; }
+  else if (imc < 30) { estado = "Sobrepeso"; }
+  else { estado = "Obesidad"; }
+
+  // Fórmula de Mifflin-St Jeor
+  var tmb;
+  if (genero == "m") { tmb = 10 * peso + 6.25 * talla - 5 * edad + 5; }
+  else { tmb = 10 * peso + 6.25 * talla - 5 * edad - 161; }
+  var get = tmb * factor;
+
+  caja.style.display = "block";
+  caja.innerHTML =
+    "<strong>IMC:</strong> " + imc.toFixed(1) + " kg/m² (" + estado + ")<br>" +
+    "<strong>Tasa metabólica basal:</strong> " + Math.round(tmb) + " kcal/día<br>" +
+    "<strong>Gasto energético total estimado:</strong> " + Math.round(get) + " kcal/día";
+}
+
+/* ---------- 1. Valores clínicos ---------- */
+function etiqueta(texto, clase) {
+  return '<span class="etiqueta ' + clase + '">' + texto + '</span>';
+}
+
+function evaluarLabs() {
+  var glu = parseFloat(document.getElementById("glucosa").value);
+  var hba = parseFloat(document.getElementById("hba1c").value);
+  var sis = parseFloat(document.getElementById("sistolica").value);
+  var dia = parseFloat(document.getElementById("diastolica").value);
+  var ct = parseFloat(document.getElementById("colTotal").value);
+  var hdl = parseFloat(document.getElementById("hdl").value);
+  var ldl = parseFloat(document.getElementById("ldl").value);
+  var tg = parseFloat(document.getElementById("trigliceridos").value);
+  var caja = document.getElementById("resLabs");
+  var html = "";
+
+  if (glu) {
+    if (glu < 100) html += "Glucosa en ayunas: " + glu + etiqueta("Normal", "ok") + "<br>";
+    else if (glu < 126) html += "Glucosa en ayunas: " + glu + etiqueta("Elevada", "alerta") + "<br>";
+    else html += "Glucosa en ayunas: " + glu + etiqueta("Muy elevada", "mal") + "<br>";
+  }
+  if (hba) {
+    if (hba < 5.7) html += "Hemoglobina glucosilada: " + hba + "%" + etiqueta("Normal", "ok") + "<br>";
+    else if (hba < 6.5) html += "Hemoglobina glucosilada: " + hba + "%" + etiqueta("Elevada", "alerta") + "<br>";
+    else html += "Hemoglobina glucosilada: " + hba + "%" + etiqueta("Muy elevada", "mal") + "<br>";
+  }
+  if (sis && dia) {
+    if (sis < 120 && dia < 80) html += "Presión arterial: " + sis + "/" + dia + etiqueta("Normal", "ok") + "<br>";
+    else if (sis < 140 && dia < 90) html += "Presión arterial: " + sis + "/" + dia + etiqueta("Elevada", "alerta") + "<br>";
+    else html += "Presión arterial: " + sis + "/" + dia + etiqueta("Muy elevada", "mal") + "<br>";
+  }
+  if (ct) {
+    if (ct < 200) html += "Colesterol total: " + ct + etiqueta("Deseable", "ok") + "<br>";
+    else if (ct < 240) html += "Colesterol total: " + ct + etiqueta("Limítrofe", "alerta") + "<br>";
+    else html += "Colesterol total: " + ct + etiqueta("Alto", "mal") + "<br>";
+  }
+  if (hdl) {
+    if (hdl >= 60) html += "HDL: " + hdl + etiqueta("Óptimo", "ok") + "<br>";
+    else if (hdl >= 40) html += "HDL: " + hdl + etiqueta("Aceptable", "alerta") + "<br>";
+    else html += "HDL: " + hdl + etiqueta("Bajo", "mal") + "<br>";
+  }
+  if (ldl) {
+    if (ldl < 100) html += "LDL: " + ldl + etiqueta("Óptimo", "ok") + "<br>";
+    else if (ldl < 160) html += "LDL: " + ldl + etiqueta("Por encima de lo óptimo", "alerta") + "<br>";
+    else html += "LDL: " + ldl + etiqueta("Alto", "mal") + "<br>";
+  }
+  if (tg) {
+    if (tg < 150) html += "Triglicéridos: " + tg + etiqueta("Normal", "ok") + "<br>";
+    else if (tg < 200) html += "Triglicéridos: " + tg + etiqueta("Limítrofe", "alerta") + "<br>";
+    else html += "Triglicéridos: " + tg + etiqueta("Alto", "mal") + "<br>";
+  }
+
+  if (html == "") html = "Ingresa al menos un valor para evaluar.";
+  else html += "<br><em>Comenta estos resultados con tu equipo de salud.</em>";
+
+  caja.style.display = "block";
+  caja.innerHTML = html;
+}
+
+/* ---------- 2. Semáforo de alimentos ---------- */
+var alimentos = [
+  { nombre: "Avena", color: "verde", texto: "Rica en fibra soluble: ayuda a controlar la glucosa y a reducir el LDL." },
+  { nombre: "Lentejas y legumbres", color: "verde", texto: "Carbohidrato complejo de bajo índice glucémico, con fibra y proteína. Aportan potasio, útil para la presión." },
+  { nombre: "Verduras de hoja verde", color: "verde", texto: "Muy bajas en calorías y carbohidratos, con potasio y fibra. Benefician los tres objetivos." },
+  { nombre: "Pescado azul (salmón, sardina)", color: "verde", texto: "Aporta omega-3, que ayuda a bajar los triglicéridos y protege el corazón." },
+  { nombre: "Aguacate", color: "verde", texto: "Grasa monoinsaturada que favorece el HDL y reduce el LDL. Consúmelo en porciones moderadas." },
+  { nombre: "Aceite de oliva", color: "verde", texto: "Grasa saludable para el perfil lipídico. Úsalo en cantidades pequeñas." },
+  { nombre: "Frutos rojos, manzana verde, pera, kiwi", color: "verde", texto: "Frutas de bajo índice glucémico con fibra y antioxidantes. Controla la porción." },
+  { nombre: "Arroz integral", color: "amarillo", texto: "Tiene más fibra que el arroz blanco, pero sigue aportando carbohidratos. Controla la porción." },
+  { nombre: "Pan integral", color: "amarillo", texto: "Mejor opción que el pan blanco, pero puede contener sodio. Revisa la etiqueta y limita la cantidad." },
+  { nombre: "Papa y plátano maduro", color: "amarillo", texto: "Aumentan la glucosa más rápido. Consúmelos en porciones pequeñas y acompañados de proteína y verduras." },
+  { nombre: "Lácteos enteros y quesos", color: "amarillo", texto: "Aportan grasa saturada y algunos tienen mucho sodio. Prefiere versiones descremadas y bajas en sal." },
+  { nombre: "Carnes rojas", color: "amarillo", texto: "Contienen grasa saturada. Elige cortes magros, en poca cantidad y sin fritura." },
+  { nombre: "Embutidos (jamón, salchicha, chorizo)", color: "rojo", texto: "Muy altos en sodio y grasa saturada: elevan la presión y el colesterol." },
+  { nombre: "Enlatados con sal", color: "rojo", texto: "Contienen mucho sodio, que favorece la retención de líquidos y sube la presión arterial." },
+  { nombre: "Frituras y margarinas", color: "rojo", texto: "Contienen grasas saturadas y trans que elevan el LDL y reducen el HDL." },
+  { nombre: "Refrescos, jugos azucarados y dulces", color: "rojo", texto: "Provocan picos de glucosa y aumentan los triglicéridos y el peso." },
+  { nombre: "Pan blanco y bollería", color: "rojo", texto: "Harinas refinadas de alto índice glucémico y, muchas veces, con grasas trans." }
+];
+
+function crearSemaforo() {
+  for (var i = 0; i < alimentos.length; i++) {
+    var a = alimentos[i];
+    var boton = document.createElement("button");
+    boton.className = "btn-alimento " + a.color;
+    boton.textContent = a.nombre;
+    boton.setAttribute("onclick", "verAlimento(" + i + ")");
+    var contenedor = "lista" + a.color.charAt(0).toUpperCase() + a.color.slice(1);
+    document.getElementById(contenedor).appendChild(boton);
+  }
+}
+
+function verAlimento(i) {
+  var a = alimentos[i];
+  var estado = "Permitido";
+  if (a.color == "amarillo") estado = "Moderado";
+  if (a.color == "rojo") estado = "Prohibido o a evitar";
+  document.getElementById("detalleAlimento").innerHTML =
+    "<strong>" + a.nombre + "</strong> (" + estado + ")<br>" + a.texto;
+}
+
+/* ---------- 3. Menús ---------- */
+var menus = [
+  {
+    desayuno: "Avena cocida con manzana verde en trozos y canela, más 1 taza de infusión sin azúcar.",
+    almuerzo: "Filete de pescado al horno con hierbas, ensalada de verduras con aceite de oliva y 1/2 taza de quinua.",
+    merienda: "1 pera mediana y un puñado pequeño de nueces sin sal.",
+    cena: "Sopa de verduras sin sal añadida y tortilla de claras con espinaca."
+  },
+  {
+    desayuno: "1 rebanada de pan integral con aguacate y tomate, más 1 vaso de leche descremada.",
+    almuerzo: "Pechuga de pollo a la plancha con ajo y cilantro, 1/2 taza de arroz integral y brócoli al vapor.",
+    merienda: "Yogur natural descremado con frutos rojos.",
+    cena: "Ensalada de lentejas con pimiento, cebolla y limón."
+  },
+  {
+    desayuno: "Batido de kiwi y espinaca con agua, más 2 claras de huevo cocidas.",
+    almuerzo: "Sardinas al horno con limón, ensalada de col y zanahoria, y 1/2 taza de frijoles.",
+    merienda: "Palitos de apio y zanahoria con humus casero.",
+    cena: "Crema de zapallo sin crema de leche y 1 porción pequeña de pavo magro."
+  }
+];
+
+function mostrarMenu() {
+  var m = menus[document.getElementById("selMenu").value];
+  document.getElementById("menuDia").innerHTML =
+    '<div class="comida"><strong>Desayuno:</strong> ' + m.desayuno + '</div>' +
+    '<div class="comida"><strong>Almuerzo:</strong> ' + m.almuerzo + '</div>' +
+    '<div class="comida"><strong>Merienda:</strong> ' + m.merienda + '</div>' +
+    '<div class="comida"><strong>Cena:</strong> ' + m.cena + '</div>';
+}
+
+/* ---------- 3. Calculadora de porciones ---------- */
+function calcularPorciones() {
+  var tipo = document.getElementById("tipoInter").value;
+  var n = parseFloat(document.getElementById("cantInter").value);
+  var caja = document.getElementById("resPorciones");
+  if (!n || n <= 0) {
+    caja.style.display = "block";
+    caja.innerHTML = "Ingresa un número de porciones válido.";
+    return;
+  }
+  var html;
+  if (tipo == "carbo") {
+    html = "<strong>" + n + " porción(es) de carbohidrato = " + (n * 15) + " g de carbohidratos.</strong><br>" +
+           "Cada porción equivale a:<ul style='margin-left:20px;'>" +
+           "<li>1/3 de taza de arroz integral cocido</li>" +
+           "<li>1 rebanada de pan integral</li>" +
+           "<li>1/2 taza de avena cocida</li>" +
+           "<li>1/2 taza de lentejas o frijoles cocidos</li>" +
+           "<li>1 manzana o pera pequeña</li></ul>";
+  } else {
+    html = "<strong>" + n + " porción(es) de proteína magra = " + (n * 30) + " g de carne o pescado.</strong><br>" +
+           "Cada porción equivale a:<ul style='margin-left:20px;'>" +
+           "<li>30 g de pechuga de pollo sin piel</li>" +
+           "<li>30 g de pescado</li>" +
+           "<li>2 claras de huevo</li>" +
+           "<li>30 g de pavo magro</li></ul>";
+  }
+  caja.style.display = "block";
+  caja.innerHTML = html;
+}
+
+/* ---------- 4. Hidratación ---------- */
+var vasos = 0;
+var metaVasos = 8;
+
+function cambiarVasos(cambio) {
+  vasos = vasos + cambio;
+  if (vasos < 0) vasos = 0;
+  if (vasos > 15) vasos = 15;
+  mostrarVasos();
+}
+
+function mostrarVasos() {
+  var icono = "";
+  for (var i = 0; i < vasos; i++) { icono += "💧"; }
+  document.getElementById("vasos").textContent = icono;
+  var texto = "Llevas " + vasos + " de " + metaVasos + " vasos de agua.";
+  if (vasos >= metaVasos) texto += " ¡Meta cumplida!";
+  document.getElementById("textoVasos").textContent = texto;
+}
+
+/* ---------- Inicio ---------- */
+crearSemaforo();
+mostrarMenu();
+mostrarVasos();
+</script>
+
+</body>
+</html>
